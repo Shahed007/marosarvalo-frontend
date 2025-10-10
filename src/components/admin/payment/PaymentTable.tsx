@@ -1,10 +1,10 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
 import { Card, Table, Button, Input, Space, Typography, Select } from "antd";
 import {  SearchOutlined, UserOutlined } from "@ant-design/icons";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+
 
 // ✅ Import your full-featured Custom Pagination
 import CustomPagination from "@/components/shared/CustomPagination";
@@ -43,7 +43,7 @@ export const PaymentTable = () => {
     },
   ];
 
-  const router = useRouter();
+
 
   // States
   const [searchTerm, setSearchTerm] = useState("");
@@ -144,7 +144,7 @@ export const PaymentTable = () => {
     {
       title: "Action",
       key: "action",
-      render: (_: string, record: any) => (
+      render: (_: string) => (
         <Space size="small">
           <Button
             type="text"

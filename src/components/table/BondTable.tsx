@@ -300,7 +300,6 @@ const BondTable: React.FC<BondTableProps> = ({ data }) => {
         onClose={() => setDrawerVisible(false)}
         open={drawerVisible}
         closable={false}
-        width={500}
         styles={{
           body: { padding: 24 },
           header: {
@@ -415,7 +414,7 @@ const BondTable: React.FC<BondTableProps> = ({ data }) => {
       {/* Edit Bond Drawer (Modal from right side) */}
       <Drawer
         title={
-          <div className="text-center text-[30px] font-[500]">Edit Bond</div>
+          <div className="text-start text-[30px] font-[500]">Edit Bonds</div>
         }
         placement="right"
         onClose={() => {
