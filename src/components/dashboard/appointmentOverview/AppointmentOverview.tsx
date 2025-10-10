@@ -96,7 +96,7 @@ const AppointmentOverview: React.FC<AppointmentOverviewProps> = ({
         <div className="flex items-center">
           <Title
             level={3}
-            className="!text-primary !font-semibold !mb-0"
+            className="!text-primary !font-semibold !mb-0 pl-4"
             style={{ margin: 0, color: "#225A7F" }}
           >
             {title}
@@ -136,12 +136,6 @@ const AppointmentOverview: React.FC<AppointmentOverviewProps> = ({
           <Bar data={chartData} options={chartOptions} />
         </Col>
       </Row>
-
-      <style jsx>{`
-        :global(.ant-card .ant-card-head) {
-          border-bottom: 0 !important;
-        }
-      `}</style>
     </Card>
   );
 };
