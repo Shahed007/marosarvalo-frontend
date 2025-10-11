@@ -262,6 +262,7 @@ export const ClickingListTable = () => {
 
         {/* Add Clinic Button */}
         <Button
+            href="add-clinic"
           size="large"
           type="primary"
           style={{
