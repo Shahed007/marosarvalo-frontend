@@ -93,7 +93,7 @@ export default function SubscriptionPage() {
         </div>
 
         {/* Card Container */}
-        <div className="bg-white  p-8">
+        <div className="bg-white  md:p-8">
           {/* Package Selector */}
           <div className="mb-8">
             <Select
