@@ -6,7 +6,7 @@ import {
   Table,
   Button,
   Input,
-  Space,
+  Space, 
   Typography,
   Dropdown,
   Modal,
@@ -108,6 +108,7 @@ export const ClickingListTable = () => {
   const [selectedRecord, setSelectedRecord] = useState<any>(null);
   const [currentPage] = useState(1); // Pagination not dynamic yet
   const [pageSize] = useState(10);
+  const [isRemoveModalOpen, setIsRemoveModalOpen] = useState(false);
 
   // Filtered data based on search term
   const filteredData = clinicData.filter((item) =>
@@ -115,6 +116,9 @@ export const ClickingListTable = () => {
       String(val).toLowerCase().includes(searchTerm.toLowerCase())
     )
   );
+
+
+  
 
   // Status badge renderer
   const renderStatus = (status: string) => {
@@ -165,6 +169,26 @@ export const ClickingListTable = () => {
       alert(`Reminder sent to: ${record.email}`);
     }
   };
+
+
+  const handleRemoveClick = (record: any) => {
+  setSelectedRecord(record);
+  setIsRemoveModalOpen(true); // 🔥 Opens the remove confirmation modal
+};
+
+const confirmRemove = () => {
+  if (selectedRecord) {
+    console.log("✅ Removed booking for user:", selectedRecord.userName);
+    // Add API delete call here later
+  }
+  setIsRemoveModalOpen(false);
+  setSelectedRecord(null);
+};
+  const cancelRemove = () => {
+    setIsRemoveModalOpen(false);
+    setSelectedRecord(null);
+  };
+
 
   // Table columns
   const columns = [
@@ -230,7 +254,7 @@ export const ClickingListTable = () => {
                   key: "4",
                   label: "Remove",
                   danger: true,
-                  onClick: () => handleActionClick("Remove", record),
+                  onClick: () => handleRemoveClick(record),
                 },
               ],
             }}
@@ -345,7 +369,7 @@ export const ClickingListTable = () => {
       </div>
 
       {/* Details Modal */}
-      <Modal
+     <Modal
         title={
           <div
             style={{
@@ -456,6 +480,56 @@ export const ClickingListTable = () => {
               </Text>
             </Col>
           </Row>
+        </div>
+      </Modal>
+
+
+               {/* ✅ Remove Confirmation Modal */}
+      <Modal
+        open={isRemoveModalOpen}
+        onCancel={cancelRemove}
+        footer={null}
+        centered
+        width={360}
+        closable={true}
+        className="rounded-lg"
+        closeIcon={
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            fill="none"
+          >
+            <rect width="28" height="28" rx="4" fill="#EB3C13" />
+            <path
+              d="M19.6875 8.3125L8.3125 19.6875M8.3125 8.3125L19.6875 19.6875"
+              stroke="white"
+              strokeWidth="2.625"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        }
+      >
+        <div className="flex flex-col items-center text-center space-y-6 py-6">
+          <p className="text-lg font-semibold text-gray-800">
+            Do you want to remove?
+          </p>
+          <div className="flex gap-4 justify-center">
+            <button
+              onClick={cancelRemove}
+              className="text-[#333333] hover:bg-gray-50 text-base px-6 py-2 rounded-[8px] border-[1.321px] border-[#DADADA]"
+            >
+              No
+            </button>
+            <button
+              onClick={confirmRemove}
+              className="text-white bg-[#225A7F] text-base px-6 py-2 rounded-[8px] border-[1.321px] border-[#DADADA]"
+            >
+              Yes
+            </button>
+          </div>
         </div>
       </Modal>
     </Card>

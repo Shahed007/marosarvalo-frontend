@@ -95,7 +95,7 @@ const AppointmentOverview: React.FC<AppointmentOverviewProps> = ({
         <div className="flex items-center">
           <Title
             level={3}
-            className="!text-primary !font-semibold !mb-0 pl-4"
+                className="!text-[#9DA0A4] !font-normal !text-xl !mb-0"
             style={{ margin: 0, color: "#225A7F" }}
           >
             {title}
@@ -135,6 +135,28 @@ const AppointmentOverview: React.FC<AppointmentOverviewProps> = ({
           <Bar data={chartData} options={chartOptions} />
         </Col>
       </Row>
+
+
+
+   
+      {/* Local Scoped Styles using styled-jsx */}
+<style jsx global>{`
+  .ant-card .ant-card-head {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 56px;
+    margin-bottom: -1px;
+    padding: 0 24px;
+    color: #263446;
+    font-weight: 600;
+    font-size: 16px;
+    background: transparent;
+    border-bottom: 0px solid #f0f0f0 !important; /* Force apply */
+    border-radius: 8px 8px 0 0;
+  }
+`}</style>
+
     </Card>
   );
 };

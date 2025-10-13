@@ -13,7 +13,7 @@ import {
 } from "antd";
 import { MoreOutlined, PlusOutlined, SearchOutlined } from "@ant-design/icons";
 import { useState } from "react";
-import Link from "next/link";
+
 import CustomPagination from "@/components/shared/CustomPagination";
 
 const { Title, Text } = Typography;
@@ -74,6 +74,8 @@ export const ClinicTableCard = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize] = useState(5);
   const [isModalVisible, setIsModalVisible] = useState(false);
+  const [isRemoveModalOpen, setIsRemoveModalOpen] = useState(false);
+
   type ClinicRecord = {
     key: string;
     clinicName: string;
@@ -106,62 +108,84 @@ export const ClinicTableCard = () => {
     setIsModalVisible(true);
   };
 
-  // Table Columns
-  const columns = [
-    {
-      title: "Clinic Name",
-      dataIndex: "clinicName",
-      key: "clinicName",
-      render: (text: string) => <Text strong>{text}</Text>,
-    },
-    {
-      title: "Order ID",
-      dataIndex: "orderId",
-      key: "orderId",
-    },
-    {
-      title: "Contact",
-      dataIndex: "contact",
-      key: "contact",
-    },
-    {
-      title: "Email",
-      dataIndex: "email",
-      key: "email",
-      render: (text: string) => <Text type="secondary">{text}</Text>,
-    },
-    {
-      title: "Countdown",
-      dataIndex: "countdown",
-      key: "countdown",
-    },
-    {
-      title: "Action",
-      key: "action",
-      render: (_: unknown, record: ClinicRecord) => (
-        <Space>
-          <Dropdown
-            menu={{
-              items: [
-                {
-                  key: "details",
-                  label: "Details",
-                  onClick: () => handleViewDetails(record),
-                },
-                { key: "reminder", label: "Reminder" },
-                { key: "remove", label: "Remove", danger: true },
-              ],
-            }}
-            trigger={["click"]}
-            placement="bottomRight"
-          >
-            <Button type="text" icon={<MoreOutlined />} />
-          </Dropdown>
-        </Space>
-      ),
-    },
-  ];
+  const confirmRemove = () => {
+    if (selectedRecord) {
+      console.log("Removing clinic:", selectedRecord.clinicName);
+      setIsRemoveModalOpen(false); // ✅ Close remove modal
+      setSelectedRecord(null);
+    }
+  };
+  const cancelRemove = () => {
+    setIsRemoveModalOpen(false);
+    setSelectedRecord(null);
+  };
 
+  // Table Columns
+const columns = [
+  {
+    title: "Clinic Name",
+    dataIndex: "clinicName",
+    key: "clinicName",
+    render: (text: string) => <Text strong>{text}</Text>,
+  },
+  {
+    title: "Order ID",
+    dataIndex: "orderId",
+    key: "orderId",
+  },
+  {
+    title: "Contact",
+    dataIndex: "contact",
+    key: "contact",
+  },
+  {
+    title: "Email",
+    dataIndex: "email",
+    key: "email",
+    render: (text: string) => <Text type="secondary">{text}</Text>,
+  },
+  {
+    title: "Countdown",
+    dataIndex: "countdown",
+    key: "countdown",
+  },
+  {
+    title: "Action",
+    key: "action",
+    render: (_: unknown, record: ClinicRecord) => (
+      <Space>
+        <Dropdown
+          menu={{
+            items: [
+              {
+                key: "details",
+                label: "Details",
+                onClick: () => handleViewDetails(record),
+              },
+              { 
+                key: "reminder", 
+                label: "Reminder" 
+              },
+              {
+                key: "remove",
+                label: "Remove",
+                danger: true,
+                onClick: () => {
+                  setSelectedRecord(record);
+                  setIsRemoveModalOpen(true); // ✅ Opens the remove modal
+                },
+              },
+            ],
+          }}
+          trigger={["click"]}
+          placement="bottomRight"
+        >
+          <Button type="text" icon={<MoreOutlined />} />
+        </Dropdown>
+      </Space>
+    ),
+  },
+];
   // Handle page change
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -189,7 +213,7 @@ export const ClinicTableCard = () => {
         </div>
 
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-4">
+        <div className="flex flex-col !mb-[19px] sm:flex-row sm:justify-between sm:items-center gap-3 ">
           {/* Search Input */}
           <div className="w-full sm:w-[400px] lg:w-[625px]">
             <Input
@@ -232,6 +256,7 @@ export const ClinicTableCard = () => {
             fontFamily: "'Inter', sans-serif",
           }}
           columns={columns}
+          className="!mt-8"
           dataSource={paginatedData}
           rowKey="key"
           scroll={{ x: "max-content" }}
@@ -286,6 +311,56 @@ export const ClinicTableCard = () => {
           />
         </div>
       </Card>
+
+      {/* ✅ Remove Confirmation Modal */}
+  
+      <Modal
+        open={isRemoveModalOpen}
+        onCancel={cancelRemove}
+        footer={null}
+        centered
+        width={360}
+        closable={true}
+        className="rounded-lg"
+        closeIcon={
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            fill="none"
+          >
+            <rect width="28" height="28" rx="4" fill="#EB3C13" />
+            <path
+              d="M19.6875 8.3125L8.3125 19.6875M8.3125 8.3125L19.6875 19.6875"
+              stroke="white"
+              strokeWidth="2.625"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        }
+      >
+        <div className="flex flex-col items-center text-center space-y-6 py-6">
+          <p className="text-lg font-semibold text-gray-800">
+            Do you want to remove?
+          </p>
+          <div className="flex gap-4 justify-center">
+            <button
+              onClick={cancelRemove}
+              className="text-[#333333] hover:bg-gray-50 text-base px-6 py-2 rounded-[8px] border-[1.321px] border-[#DADADA]"
+            >
+              No
+            </button>
+            <button
+              onClick={confirmRemove}
+              className="text-white bg-[#225A7F] text-base px-6 py-2 rounded-[8px] border-[1.321px] border-[#DADADA]"
+            >
+              Yes
+            </button>
+          </div>
+        </div>
+      </Modal>
 
       {/* Details Modal */}
       <Modal
