@@ -204,7 +204,7 @@ export const ClinicTableCard = () => {
 
           {/* Add Clinic Button */}
           <Button
-            href="add-clinic"
+            href="/admin/add-clinic"
             size="large"
             type="primary"
             style={{
