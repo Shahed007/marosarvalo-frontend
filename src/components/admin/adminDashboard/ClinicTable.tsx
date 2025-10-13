@@ -75,7 +75,7 @@ export const ClinicTableCard = () => {
   const [pageSize] = useState(5);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [isRemoveModalOpen, setIsRemoveModalOpen] = useState(false);
-
+  const [isReminderModalOpen, setIsReminderModalOpen] = useState(false); // ✅ New State
   type ClinicRecord = {
     key: string;
     clinicName: string;
@@ -120,72 +120,88 @@ export const ClinicTableCard = () => {
     setSelectedRecord(null);
   };
 
+  // Handle Reminder Form Submit
+  const handleReminderSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log("Sending reminder to:", selectedRecord?.email);
+    // Add API call here later
+    setIsReminderModalOpen(false);
+    setSelectedRecord(null);
+  };
+
+
+  const handleReminderClick = (record: any) => {
+    setSelectedRecord(record);
+    setIsReminderModalOpen(true); // ✅ Opens the reminder modal
+  };
+
   // Table Columns
-const columns = [
-  {
-    title: "Clinic Name",
-    dataIndex: "clinicName",
-    key: "clinicName",
-    render: (text: string) => <Text strong>{text}</Text>,
-  },
-  {
-    title: "Order ID",
-    dataIndex: "orderId",
-    key: "orderId",
-  },
-  {
-    title: "Contact",
-    dataIndex: "contact",
-    key: "contact",
-  },
-  {
-    title: "Email",
-    dataIndex: "email",
-    key: "email",
-    render: (text: string) => <Text type="secondary">{text}</Text>,
-  },
-  {
-    title: "Countdown",
-    dataIndex: "countdown",
-    key: "countdown",
-  },
-  {
-    title: "Action",
-    key: "action",
-    render: (_: unknown, record: ClinicRecord) => (
-      <Space>
-        <Dropdown
-          menu={{
-            items: [
-              {
-                key: "details",
-                label: "Details",
-                onClick: () => handleViewDetails(record),
-              },
-              { 
-                key: "reminder", 
-                label: "Reminder" 
-              },
-              {
-                key: "remove",
-                label: "Remove",
-                danger: true,
-                onClick: () => {
-                  setSelectedRecord(record);
-                  setIsRemoveModalOpen(true); // ✅ Opens the remove modal
+  const columns = [
+    {
+      title: "Clinic Name",
+      dataIndex: "clinicName",
+      key: "clinicName",
+      render: (text: string) => <Text strong>{text}</Text>,
+    },
+    {
+      title: "Order ID",
+      dataIndex: "orderId",
+      key: "orderId",
+    },
+    {
+      title: "Contact",
+      dataIndex: "contact",
+      key: "contact",
+    },
+    {
+      title: "Email",
+      dataIndex: "email",
+      key: "email",
+      render: (text: string) => <Text type="secondary">{text}</Text>,
+    },
+    {
+      title: "Countdown",
+      dataIndex: "countdown",
+      key: "countdown",
+    },
+    {
+      title: "Action",
+      key: "action",
+      render: (_: unknown, record: ClinicRecord) => (
+        <Space>
+          <Dropdown
+            menu={{
+              items: [
+                {
+                  key: "details",
+                  label: "Details",
+                  onClick: () => handleViewDetails(record),
                 },
-              },
-            ],
-          }}
-          trigger={["click"]}
-          placement="bottomRight"
-        >
-          <Button type="text" icon={<MoreOutlined />} />
-        </Dropdown>
-      </Space>
-    ),
-  },
-];
+                {
+                  key: "reminder",
+                  label: "Reminder",
+                  onClick: () => handleReminderClick(record),
+                },
+                {
+                  key: "remove",
+                  label: "Remove",
+                  danger: true,
+                  onClick: () => {
+                    setSelectedRecord(record);
+                    setIsRemoveModalOpen(true); // ✅ Opens the remove modal
+                  },
+                },
+              ],
+            }}
+            trigger={["click"]}
+            placement="bottomRight"
+          >
+            <Button type="text" icon={<MoreOutlined />} />
+          </Dropdown>
+        </Space>
+      ),
+    },
+  ];
   // Handle page change
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -312,8 +328,106 @@ const columns = [
         </div>
       </Card>
 
+      {/* ✅ Reminder Modal (Exactly like your image) */}
+      <Modal
+        open={isReminderModalOpen}
+        onCancel={() => setIsReminderModalOpen(false)}
+        footer={null}
+        centered
+        width={600}
+        destroyOnClose
+        className="rounded-lg"
+        closeIcon={
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            fill="none"
+          >
+            <rect width="28" height="28" rx="4" fill="#EB3C13" />
+            <path
+              d="M19.6875 8.3125L8.3125 19.6875M8.3125 8.3125L19.6875 19.6875"
+              stroke="white"
+              strokeWidth="2.625"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        }
+        styles={{
+          content: {
+            padding: 0,
+            borderRadius: "12px",
+          },
+        }}
+      >
+        <div className="p-6">
+          <h2 className="text-xl font-bold text-center mb-6">
+            Send <span className="text-red-500">Email</span>
+          </h2>
+
+          <form onSubmit={handleReminderSubmit}>
+            {/* Subject */}
+            <div className="mb-4">
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Subject
+              </label>
+              <input
+                type="text"
+                placeholder="Enter Subject"
+                className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              />
+            </div>
+
+            {/* To */}
+            <div className="mb-4">
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                To
+              </label>
+              <input
+                type="email"
+                defaultValue={selectedRecord?.email || ""}
+                readOnly
+                className="w-full p-2 border border-gray-300 rounded-md bg-gray-50 cursor-not-allowed"
+              />
+            </div>
+
+            {/* Message */}
+            <div className="mb-6">
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Message
+              </label>
+              <textarea
+                rows={4}
+                placeholder="Enter message"
+                className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              ></textarea>
+            </div>
+
+            {/* Buttons */}
+            <div className="flex justify-end gap-4">
+              <Button
+                type="default"
+                onClick={() => setIsReminderModalOpen(false)}
+                className="border-blue-500 text-blue-500 hover:bg-blue-50"
+              >
+                Cancel
+              </Button>
+              <Button
+                type="primary"
+                htmlType="submit"
+                className="bg-blue-500 hover:bg-blue-600"
+              >
+                Send
+              </Button>
+            </div>
+          </form>
+        </div>
+      </Modal>
+
       {/* ✅ Remove Confirmation Modal */}
-  
+
       <Modal
         open={isRemoveModalOpen}
         onCancel={cancelRemove}

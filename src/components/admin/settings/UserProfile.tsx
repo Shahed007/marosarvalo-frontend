@@ -1,39 +1,71 @@
 "use client";
 
 import Image from "next/image";
-import {
-  FiPhone as PhoneIcon,
-  FiMail as MailIcon,
-  FiMapPin as MapPinIcon,
-} from "react-icons/fi";
+import { FiPhone, FiMail, FiMapPin } from "react-icons/fi";
+import { Modal, Button } from "antd";
+import { useState } from "react";
 
 export default function UserProfile() {
+  // 🔹 User Profile Data
+  const userData = {
+    name: "Joohn Emily Carter",
+    email: "giangbanganh@gmail.com",
+    phone: "+84 0373467950",
+    address: "Dhaka, Bangladesh",
+    avatar: "/images/avatar.png",
+    introduction: "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+  };
+
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [formValues, setFormValues] = useState({ ...userData });
+
+  // Handle input changes
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormValues((prev) => ({ ...prev, [name]: value }));
+  };
+
+  // Handle form submit
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log("Updated Profile:", formValues);
+    // Here you can send data to API
+    setIsEditModalOpen(false);
+  };
+
+  // Open modal
+  const openEditModal = () => {
+    setIsEditModalOpen(true);
+  };
+
+  // Close modal
+  const closeEditModal = () => {
+    setIsEditModalOpen(false);
+    // Optionally reset form if needed
+    // setFormValues({ ...userData });
+  };
+
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-6 md:p-8 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between relative">
       {/* Left Section */}
       <div className="flex items-start gap-4 md:gap-6 w-full md:w-auto">
-        {/* Profile Image */}
         <div className="flex-shrink-0">
           <Image
-            src="/images/avatar.png"
-            alt="Joohn Emily Carter"
+            src={userData.avatar}
+            alt={userData.name}
             width={70}
             height={70}
             className="rounded-full object-cover border border-gray-200"
           />
         </div>
 
-        {/* Name and Introduction */}
         <div>
-          <h2 className="text-lg font-semibold text-gray-900">
-            Joohn Emily Carter
-          </h2>
+          <h2 className="text-lg font-semibold text-gray-900">{userData.name}</h2>
           <p className="text-sm text-gray-600 mt-1">
             <span className="font-semibold text-gray-700">Introduction:</span>
           </p>
-          <p className="text-sm text-gray-500 mt-1 leading-relaxed max-w-sm">
-            Lorem Ipsum as their for default model text, and a search for &lsquo;lorem
-            ipsum&lsquo; will uncover many web for site.
+          <p className="text-sm text-gray-500 mt-1 leading-relaxed max-w-sm line-clamp-2">
+            {userData.introduction}
           </p>
         </div>
       </div>
@@ -42,35 +74,34 @@ export default function UserProfile() {
       <div className="mt-6 md:mt-0 flex flex-col gap-3 md:gap-4 w-full md:w-72">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <PhoneIcon className="w-4 h-4 text-gray-800" />
+            <FiPhone className="w-4 h-4 text-gray-800" />
             <span className="text-sm font-medium text-gray-800">Contact</span>
           </div>
-          <span className="text-sm text-gray-600">+84 0373467950</span>
+          <span className="text-sm text-gray-600">{userData.phone}</span>
         </div>
 
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <MailIcon className="w-4 h-4 text-gray-800" />
+            <FiMail className="w-4 h-4 text-gray-800" />
             <span className="text-sm font-medium text-gray-800">Email</span>
           </div>
-          <span className="text-sm text-gray-600 truncate">
-            giangbanganh@gmail.com
-          </span>
+          <span className="text-sm text-gray-600 truncate">{userData.email}</span>
         </div>
 
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <MapPinIcon className="w-4 h-4 text-gray-800" />
+            <FiMapPin className="w-4 h-4 text-gray-800" />
             <span className="text-sm font-medium text-gray-800">Address</span>
           </div>
-          <span className="text-sm text-gray-600">Dhaka, Bangladesh</span>
+          <span className="text-sm text-gray-600">{userData.address}</span>
         </div>
       </div>
 
-      {/* Edit Icon */}
+      {/* Edit Icon Button */}
       <button
         className="absolute top-4 right-4 text-gray-500 hover:text-gray-700 transition-colors focus:outline-none"
         aria-label="Edit profile"
+        onClick={openEditModal}
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -87,6 +118,145 @@ export default function UserProfile() {
           />
         </svg>
       </button>
+
+      {/* ✅ Edit Administrator Modal */}
+      <Modal
+        title={
+          <div className="text-center text-2xl md:text-[30px] text-[#000000] font-semibold">
+            Edit Administrator
+          </div>
+        }
+        open={isEditModalOpen}
+        onCancel={closeEditModal}
+        footer={null}
+        width={1200}
+        centered
+        destroyOnClose
+        className="rounded border border-[#225A7F]"
+        bodyStyle={{ padding: 0 }}
+        closeIcon={
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            fill="none"
+          >
+            <rect width="28" height="28" rx="4" fill="#EB3C13" />
+            <path
+              d="M19.6875 8.3125L8.3125 19.6875M8.3125 8.3125L19.6875 19.6875"
+              stroke="white"
+              strokeWidth="2.625"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        }
+      >
+        <form onSubmit={handleSubmit} className="w-full">
+          <div className="px-6 py-8 space-y-6">
+            <div className="overflow-hidden border border-gray-200 rounded-md bg-white shadow-sm">
+              <div className="border-b border-gray-200 px-6 py-8 flex items-start gap-6">
+                {/* Profile Image in Modal Header */}
+                <div className="flex-shrink-0">
+                  <Image
+                    src={formValues.avatar}
+                    alt={formValues.name}
+                    width={80}
+                    height={80}
+                    className="rounded-full object-cover border border-gray-300"
+                  />
+                </div>
+                <div>
+                  <h2 className="text-xl font-semibold text-gray-900">
+                    {formValues.name}
+                  </h2>
+                  <p className="text-sm text-gray-600 mt-1">
+                    Editing administrator details
+                  </p>
+                </div>
+              </div>
+
+              <div className="px-6 pt-6 pb-4 space-y-4">
+                {/* Name */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="block text-sm font-medium text-gray-700">
+                      Full Name <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      name="name"
+                      value={formValues.name}
+                      onChange={handleChange}
+                      className="w-full rounded border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#225A7F] focus:border-[#225A7F]"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-sm font-medium text-gray-700">
+                      Email <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formValues.email}
+                      onChange={handleChange}
+                      className="w-full rounded border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#225A7F] focus:border-[#225A7F]"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-sm font-medium text-gray-700">
+                      Phone number
+                    </label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={formValues.phone}
+                      onChange={handleChange}
+                      placeholder="+0"
+                      className="w-full rounded border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#225A7F]"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-sm font-medium text-gray-700">
+                      Address <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      name="address"
+                      value={formValues.address}
+                      onChange={handleChange}
+                      className="w-full rounded border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#225A7F] focus:border-[#225A7F]"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-4 pt-4 pb-8 px-6">
+                <Button
+                  type="default"
+                  onClick={closeEditModal}
+                  size="large"
+                  className="px-6"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  type="primary"
+                  htmlType="submit"
+                  size="large"
+                  className="min-w-[150px] px-6 bg-[#225A7F] border-[#225A7F] font-semibold hover:bg-[#1a4b6b]"
+                >
+                  Save Changes
+                </Button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </Modal>
     </div>
   );
 }

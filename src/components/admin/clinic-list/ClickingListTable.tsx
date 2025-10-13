@@ -6,7 +6,7 @@ import {
   Table,
   Button,
   Input,
-  Space, 
+  Space,
   Typography,
   Dropdown,
   Modal,
@@ -109,7 +109,7 @@ export const ClickingListTable = () => {
   const [currentPage] = useState(1); // Pagination not dynamic yet
   const [pageSize] = useState(10);
   const [isRemoveModalOpen, setIsRemoveModalOpen] = useState(false);
-
+  const [isReminderModalOpen, setIsReminderModalOpen] = useState(false); // ✅ New State
   // Filtered data based on search term
   const filteredData = clinicData.filter((item) =>
     Object.values(item).some((val) =>
@@ -117,8 +117,68 @@ export const ClickingListTable = () => {
     )
   );
 
+  // User Icon (e.g., person)
+  const UserIcon = () => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    >
+      <path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />
+      <path d="M20 21v-2a5 5 0 0 0-5-5H9a5 5 0 0 0-5 5v2" />
+    </svg>
+  );
 
-  
+  // Location Icon (pin)
+  const LocationIcon = () => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    >
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+      <circle cx="12" cy="10" r="3" />
+    </svg>
+  );
+
+  // Email Icon
+  const EmailIcon = () => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    >
+      <rect width="20" height="16" x="2" y="4" rx="2" ry="2" />
+      <path d="m22 7-8.97 5.7a2 2 0 0 1-2.06 0L2 7" />
+    </svg>
+  );
+
+  // Phone Icon
+  const PhoneIcon = () => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    >
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.7 15.9 15.9 0 0 0 1 7.5 15.9 15.9 0 0 0 7.5 1A2 2 0 0 1 19 13h3a2 2 0 0 1 2 2.18 2 2 0 0 1-1.08 2.18z" />
+    </svg>
+  );
 
   // Status badge renderer
   const renderStatus = (status: string) => {
@@ -161,34 +221,39 @@ export const ClickingListTable = () => {
     window.location.href = `/admin/clinic-list/${record.key}`;
   };
 
-  // Handle Reminder / Remove
-  const handleActionClick = (action: string, record: any) => {
-    if (action === "Remove") {
-      alert(`Removed: ${record.clinicName}`);
-    } else if (action === "Reminder") {
-      alert(`Reminder sent to: ${record.email}`);
-    }
-  };
-
+;
 
   const handleRemoveClick = (record: any) => {
-  setSelectedRecord(record);
-  setIsRemoveModalOpen(true); // 🔥 Opens the remove confirmation modal
-};
+    setSelectedRecord(record);
+    setIsRemoveModalOpen(true); // 🔥 Opens the remove confirmation modal
+  };
 
-const confirmRemove = () => {
-  if (selectedRecord) {
-    console.log("✅ Removed booking for user:", selectedRecord.userName);
-    // Add API delete call here later
-  }
-  setIsRemoveModalOpen(false);
-  setSelectedRecord(null);
-};
+  const confirmRemove = () => {
+    if (selectedRecord) {
+      console.log("✅ Removed booking for user:", selectedRecord.userName);
+      // Add API delete call here later
+    }
+    setIsRemoveModalOpen(false);
+    setSelectedRecord(null);
+  };
   const cancelRemove = () => {
     setIsRemoveModalOpen(false);
     setSelectedRecord(null);
   };
 
+    const handleReminderSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log("Sending reminder to:", selectedRecord?.email);
+    // Add API call here later
+    setIsReminderModalOpen(false);
+    setSelectedRecord(null);
+  };
+
+
+  const handleReminderClick = (record: any) => {
+    setSelectedRecord(record);
+    setIsReminderModalOpen(true); // ✅ Opens the reminder modal
+  };
 
   // Table columns
   const columns = [
@@ -236,19 +301,23 @@ const confirmRemove = () => {
                 {
                   key: "2",
                   label: (
-                    <Link href={`/admin/clinic-list/${record.key}`} passHref legacyBehavior>
+                    <Link
+                      href={`/admin/clinic-list/${record.key}`}
+                      passHref
+                      legacyBehavior
+                    >
                       Edit
                     </Link>
                   ),
                   onClick: (e) => {
                     e.domEvent.preventDefault(); // Prevent default dropdown behavior
-                    handleEditClick(record);   // Trigger navigation
+                    handleEditClick(record); // Trigger navigation
                   },
                 },
                 {
                   key: "3",
                   label: "Reminder",
-                  onClick: () => handleActionClick("Reminder", record),
+              onClick: () => handleReminderClick(record),
                 },
                 {
                   key: "4",
@@ -286,7 +355,7 @@ const confirmRemove = () => {
 
         {/* Add Clinic Button */}
         <Button
-            href="add-clinic"
+          href="add-clinic"
           size="large"
           type="primary"
           style={{
@@ -369,7 +438,7 @@ const confirmRemove = () => {
       </div>
 
       {/* Details Modal */}
-     <Modal
+      <Modal
         title={
           <div
             style={{
@@ -397,14 +466,17 @@ const confirmRemove = () => {
       >
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           {/* Clinic Name */}
+          {/* Clinic Name */}
           <Row align="middle" gutter={[8, 0]}>
-            <Col flex="0 1 auto" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="16" viewBox="0 0 20 16" fill="none">
-                <path d="M3.22714 14.3346C..." fill="black" />
-              </svg>
-              <Text strong style={{ fontSize: "14px", color: "#333" }}>
-                User Name
-              </Text>
+            <Col flex="0 1 auto">
+              <div
+                style={{ display: "flex", alignItems: "center", gap: "6px" }}
+              >
+                <UserIcon />
+                <Text strong style={{ fontSize: "14px", color: "#333" }}>
+                  User Name
+                </Text>
+              </div>
             </Col>
             <Col flex="1">
               <Text style={{ fontSize: "14px", color: "#666" }}>
@@ -415,13 +487,15 @@ const confirmRemove = () => {
 
           {/* Clinic Address */}
           <Row align="middle" gutter={[8, 0]}>
-            <Col flex="0 1 auto" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M10.4665 17.35C..." stroke="#11111B" />
-              </svg>
-              <Text strong style={{ fontSize: "14px", color: "#333" }}>
-                Clinic Address
-              </Text>
+            <Col flex="0 1 auto">
+              <div
+                style={{ display: "flex", alignItems: "center", gap: "6px" }}
+              >
+                <LocationIcon />
+                <Text strong style={{ fontSize: "14px", color: "#333" }}>
+                  Clinic Address
+                </Text>
+              </div>
             </Col>
             <Col flex="1">
               <Text style={{ fontSize: "14px", color: "#666" }}>
@@ -432,13 +506,15 @@ const confirmRemove = () => {
 
           {/* Email */}
           <Row align="middle" gutter={[8, 0]}>
-            <Col flex="0 1 auto" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M8.28372 2.70703H..." fill="#11111B" />
-              </svg>
-              <Text strong style={{ fontSize: "14px", color: "#333" }}>
-                Email
-              </Text>
+            <Col flex="0 1 auto">
+              <div
+                style={{ display: "flex", alignItems: "center", gap: "6px" }}
+              >
+                <EmailIcon />
+                <Text strong style={{ fontSize: "14px", color: "#333" }}>
+                  Email
+                </Text>
+              </div>
             </Col>
             <Col flex="1">
               <Text style={{ fontSize: "14px", color: "#666" }}>
@@ -449,13 +525,15 @@ const confirmRemove = () => {
 
           {/* Contact */}
           <Row align="middle" gutter={[8, 0]}>
-            <Col flex="0 1 auto" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M3.78586 2.34512C..." fill="#11111B" />
-              </svg>
-              <Text strong style={{ fontSize: "14px", color: "#333" }}>
-                Contact
-              </Text>
+            <Col flex="0 1 auto">
+              <div
+                style={{ display: "flex", alignItems: "center", gap: "6px" }}
+              >
+                <PhoneIcon />
+                <Text strong style={{ fontSize: "14px", color: "#333" }}>
+                  Contact
+                </Text>
+              </div>
             </Col>
             <Col flex="1">
               <Text style={{ fontSize: "14px", color: "#666" }}>
@@ -466,13 +544,15 @@ const confirmRemove = () => {
 
           {/* User Address */}
           <Row align="middle" gutter={[8, 0]}>
-            <Col flex="0 1 auto" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M10.4665 17.35C..." stroke="#11111B" />
-              </svg>
-              <Text strong style={{ fontSize: "14px", color: "#333" }}>
-                User Address
-              </Text>
+            <Col flex="0 1 auto">
+              <div
+                style={{ display: "flex", alignItems: "center", gap: "6px" }}
+              >
+                <LocationIcon />
+                <Text strong style={{ fontSize: "14px", color: "#333" }}>
+                  User Address
+                </Text>
+              </div>
             </Col>
             <Col flex="1">
               <Text style={{ fontSize: "14px", color: "#666" }}>
@@ -484,7 +564,105 @@ const confirmRemove = () => {
       </Modal>
 
 
-               {/* ✅ Remove Confirmation Modal */}
+        {/* ✅ Reminder Modal (Exactly like your image) */}
+      <Modal
+        open={isReminderModalOpen}
+        onCancel={() => setIsReminderModalOpen(false)}
+        footer={null}
+        centered
+        width={600}
+        destroyOnClose
+        className="rounded-lg"
+        closeIcon={
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            fill="none"
+          >
+            <rect width="28" height="28" rx="4" fill="#EB3C13" />
+            <path
+              d="M19.6875 8.3125L8.3125 19.6875M8.3125 8.3125L19.6875 19.6875"
+              stroke="white"
+              strokeWidth="2.625"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        }
+        styles={{
+          content: {
+            padding: 0,
+            borderRadius: "12px",
+          },
+        }}
+      >
+        <div className="p-6">
+          <h2 className="text-xl font-bold text-center mb-6">
+            Send <span className="text-red-500">Email</span>
+          </h2>
+
+          <form onSubmit={handleReminderSubmit}>
+            {/* Subject */}
+            <div className="mb-4">
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Subject
+              </label>
+              <input
+                type="text"
+                placeholder="Enter Subject"
+                className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              />
+            </div>
+
+            {/* To */}
+            <div className="mb-4">
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                To
+              </label>
+              <input
+                type="email"
+                defaultValue={selectedRecord?.email || ""}
+                readOnly
+                className="w-full p-2 border border-gray-300 rounded-md bg-gray-50 cursor-not-allowed"
+              />
+            </div>
+
+            {/* Message */}
+            <div className="mb-6">
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Message
+              </label>
+              <textarea
+                rows={4}
+                placeholder="Enter message"
+                className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              ></textarea>
+            </div>
+
+            {/* Buttons */}
+            <div className="flex justify-end gap-4">
+              <Button
+                type="default"
+                onClick={() => setIsReminderModalOpen(false)}
+                className="border-blue-500 text-blue-500 hover:bg-blue-50"
+              >
+                Cancel
+              </Button>
+              <Button
+                type="primary"
+                htmlType="submit"
+                className="bg-blue-500 hover:bg-blue-600"
+              >
+                Send
+              </Button>
+            </div>
+          </form>
+        </div>
+      </Modal>
+
+      {/* ✅ Remove Confirmation Modal */}
       <Modal
         open={isRemoveModalOpen}
         onCancel={cancelRemove}
