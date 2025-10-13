@@ -119,7 +119,7 @@ export default function UserProfile() {
         </svg>
       </button>
 
-      {/* ✅ Edit Administrator Modal */}
+      {/* Edit Administrator Modal */}
       <Modal
         title={
           <div className="text-center text-2xl md:text-[30px] text-[#000000] font-semibold">
@@ -198,6 +198,7 @@ export default function UserProfile() {
                       Email <span className="text-red-500">*</span>
                     </label>
                     <input
+                    disabled
                       type="email"
                       name="email"
                       value={formValues.email}
