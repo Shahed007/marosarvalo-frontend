@@ -15,7 +15,7 @@ import {
 } from "antd";
 import {  MoreOutlined, PlusOutlined, SearchOutlined } from "@ant-design/icons";
 import { useState } from "react";
-import Link from "next/link";
+
 import CustomPagination from "@/components/shared/CustomPagination";
 
 // Reusable Status Badge Component
@@ -103,6 +103,7 @@ export const BookingTable = () => {
   const [selectedRecord, setSelectedRecord] = useState<any>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize] = useState(10);
+const [isRemoveModalOpen, setIsRemoveModalOpen] = useState(false);
 
   // Filter data based on search term
   const filteredData = clinicData.filter((item) =>
@@ -120,8 +121,22 @@ export const BookingTable = () => {
     setIsModalVisible(true);
   };
 
-  const handleRemoveClick = (record: any) => {
-    console.log("Remove:", record);
+const handleRemoveClick = (record: any) => {
+  setSelectedRecord(record);
+  setIsRemoveModalOpen(true); // 🔥 Opens the remove confirmation modal
+};
+
+const confirmRemove = () => {
+  if (selectedRecord) {
+    console.log("✅ Removed booking for user:", selectedRecord.userName);
+    // Add API delete call here later
+  }
+  setIsRemoveModalOpen(false);
+  setSelectedRecord(null);
+};
+  const cancelRemove = () => {
+    setIsRemoveModalOpen(false);
+    setSelectedRecord(null);
   };
 
   const columns = [
@@ -184,7 +199,7 @@ export const BookingTable = () => {
                   key: "2",
                   label: "Remove",
                   danger: true,
-                  onClick: () => handleRemoveClick(record),
+          onClick: () => handleRemoveClick(record),
                 },
               ],
             }}
@@ -531,6 +546,56 @@ export const BookingTable = () => {
           </div>
         )}
       </Modal>
+
+          {/* ✅ Remove Confirmation Modal */}
+      <Modal
+        open={isRemoveModalOpen}
+        onCancel={cancelRemove}
+        footer={null}
+        centered
+        width={360}
+        closable={true}
+        className="rounded-lg"
+        closeIcon={
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            fill="none"
+          >
+            <rect width="28" height="28" rx="4" fill="#EB3C13" />
+            <path
+              d="M19.6875 8.3125L8.3125 19.6875M8.3125 8.3125L19.6875 19.6875"
+              stroke="white"
+              strokeWidth="2.625"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        }
+      >
+        <div className="flex flex-col items-center text-center space-y-6 py-6">
+          <p className="text-lg font-semibold text-gray-800">
+            Do you want to remove?
+          </p>
+          <div className="flex gap-4 justify-center">
+            <button
+              onClick={cancelRemove}
+              className="text-[#333333] hover:bg-gray-50 text-base px-6 py-2 rounded-[8px] border-[1.321px] border-[#DADADA]"
+            >
+              No
+            </button>
+            <button
+              onClick={confirmRemove}
+              className="text-white bg-[#225A7F] text-base px-6 py-2 rounded-[8px] border-[1.321px] border-[#DADADA]"
+            >
+              Yes
+            </button>
+          </div>
+        </div>
+      </Modal>
+
     </Card>
   );
 };

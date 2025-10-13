@@ -13,7 +13,7 @@ import {
 } from "antd";
 import { MoreOutlined, PlusOutlined, SearchOutlined } from "@ant-design/icons";
 import { useState } from "react";
-import Link from "next/link";
+
 import CustomPagination from "@/components/shared/CustomPagination";
 
 const { Title, Text } = Typography;
@@ -74,6 +74,8 @@ export const ClinicTableCard = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize] = useState(5);
   const [isModalVisible, setIsModalVisible] = useState(false);
+  const [isRemoveModalOpen, setIsRemoveModalOpen] = useState(false);
+  const [isReminderModalOpen, setIsReminderModalOpen] = useState(false); // ✅ New State
   type ClinicRecord = {
     key: string;
     clinicName: string;
@@ -104,6 +106,33 @@ export const ClinicTableCard = () => {
   const handleViewDetails = (record: any) => {
     setSelectedRecord(record);
     setIsModalVisible(true);
+  };
+
+  const confirmRemove = () => {
+    if (selectedRecord) {
+      console.log("Removing clinic:", selectedRecord.clinicName);
+      setIsRemoveModalOpen(false); // ✅ Close remove modal
+      setSelectedRecord(null);
+    }
+  };
+  const cancelRemove = () => {
+    setIsRemoveModalOpen(false);
+    setSelectedRecord(null);
+  };
+
+  // Handle Reminder Form Submit
+  const handleReminderSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log("Sending reminder to:", selectedRecord?.email);
+    // Add API call here later
+    setIsReminderModalOpen(false);
+    setSelectedRecord(null);
+  };
+
+
+  const handleReminderClick = (record: any) => {
+    setSelectedRecord(record);
+    setIsReminderModalOpen(true); // ✅ Opens the reminder modal
   };
 
   // Table Columns
@@ -148,8 +177,20 @@ export const ClinicTableCard = () => {
                   label: "Details",
                   onClick: () => handleViewDetails(record),
                 },
-                { key: "reminder", label: "Reminder" },
-                { key: "remove", label: "Remove", danger: true },
+                {
+                  key: "reminder",
+                  label: "Reminder",
+                  onClick: () => handleReminderClick(record),
+                },
+                {
+                  key: "remove",
+                  label: "Remove",
+                  danger: true,
+                  onClick: () => {
+                    setSelectedRecord(record);
+                    setIsRemoveModalOpen(true); // ✅ Opens the remove modal
+                  },
+                },
               ],
             }}
             trigger={["click"]}
@@ -161,7 +202,6 @@ export const ClinicTableCard = () => {
       ),
     },
   ];
-
   // Handle page change
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -189,7 +229,7 @@ export const ClinicTableCard = () => {
         </div>
 
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-4">
+        <div className="flex flex-col !mb-[19px] sm:flex-row sm:justify-between sm:items-center gap-3 ">
           {/* Search Input */}
           <div className="w-full sm:w-[400px] lg:w-[625px]">
             <Input
@@ -204,7 +244,7 @@ export const ClinicTableCard = () => {
 
           {/* Add Clinic Button */}
           <Button
-            href="add-clinic"
+            href="/admin/add-clinic"
             size="large"
             type="primary"
             style={{
@@ -232,6 +272,7 @@ export const ClinicTableCard = () => {
             fontFamily: "'Inter', sans-serif",
           }}
           columns={columns}
+          className="!mt-8"
           dataSource={paginatedData}
           rowKey="key"
           scroll={{ x: "max-content" }}
@@ -286,6 +327,154 @@ export const ClinicTableCard = () => {
           />
         </div>
       </Card>
+
+      {/* ✅ Reminder Modal (Exactly like your image) */}
+      <Modal
+        open={isReminderModalOpen}
+        onCancel={() => setIsReminderModalOpen(false)}
+        footer={null}
+        centered
+        width={600}
+        destroyOnClose
+        className="rounded-lg"
+        closeIcon={
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            fill="none"
+          >
+            <rect width="28" height="28" rx="4" fill="#EB3C13" />
+            <path
+              d="M19.6875 8.3125L8.3125 19.6875M8.3125 8.3125L19.6875 19.6875"
+              stroke="white"
+              strokeWidth="2.625"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        }
+        styles={{
+          content: {
+            padding: 0,
+            borderRadius: "12px",
+          },
+        }}
+      >
+        <div className="p-6">
+          <h2 className="text-xl font-bold text-center mb-6">
+            Send <span className="text-red-500">Email</span>
+          </h2>
+
+          <form onSubmit={handleReminderSubmit}>
+            {/* Subject */}
+            <div className="mb-4">
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Subject
+              </label>
+              <input
+                type="text"
+                placeholder="Enter Subject"
+                className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              />
+            </div>
+
+            {/* To */}
+            <div className="mb-4">
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                To
+              </label>
+              <input
+                type="email"
+                defaultValue={selectedRecord?.email || ""}
+                readOnly
+                className="w-full p-2 border border-gray-300 rounded-md bg-gray-50 cursor-not-allowed"
+              />
+            </div>
+
+            {/* Message */}
+            <div className="mb-6">
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Message
+              </label>
+              <textarea
+                rows={4}
+                placeholder="Enter message"
+                className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              ></textarea>
+            </div>
+
+            {/* Buttons */}
+            <div className="flex justify-end gap-4">
+              <Button
+                type="default"
+                onClick={() => setIsReminderModalOpen(false)}
+                className="border-blue-500 text-blue-500 hover:bg-blue-50"
+              >
+                Cancel
+              </Button>
+              <Button
+                type="primary"
+                htmlType="submit"
+                className="bg-blue-500 hover:bg-blue-600"
+              >
+                Send
+              </Button>
+            </div>
+          </form>
+        </div>
+      </Modal>
+
+      {/* ✅ Remove Confirmation Modal */}
+
+      <Modal
+        open={isRemoveModalOpen}
+        onCancel={cancelRemove}
+        footer={null}
+        centered
+        width={360}
+        closable={true}
+        className="rounded-lg"
+        closeIcon={
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            fill="none"
+          >
+            <rect width="28" height="28" rx="4" fill="#EB3C13" />
+            <path
+              d="M19.6875 8.3125L8.3125 19.6875M8.3125 8.3125L19.6875 19.6875"
+              stroke="white"
+              strokeWidth="2.625"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        }
+      >
+        <div className="flex flex-col items-center text-center space-y-6 py-6">
+          <p className="text-lg font-semibold text-gray-800">
+            Do you want to remove?
+          </p>
+          <div className="flex gap-4 justify-center">
+            <button
+              onClick={cancelRemove}
+              className="text-[#333333] hover:bg-gray-50 text-base px-6 py-2 rounded-[8px] border-[1.321px] border-[#DADADA]"
+            >
+              No
+            </button>
+            <button
+              onClick={confirmRemove}
+              className="text-white bg-[#225A7F] text-base px-6 py-2 rounded-[8px] border-[1.321px] border-[#DADADA]"
+            >
+              Yes
+            </button>
+          </div>
+        </div>
+      </Modal>
 
       {/* Details Modal */}
       <Modal

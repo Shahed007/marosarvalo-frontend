@@ -380,7 +380,7 @@ export default function AddClinicPage() {
       </div>
 
       {/* Action Buttons */}
-      <div className="flex flex-wrap justify-center gap-4 pt-4">
+      <div className="flex flex-wrap justify-center gap-4 pt-4 pb-12">
         {/* Send Reminder Button */}
         <button
           onClick={handleSendReminder}

@@ -207,7 +207,7 @@ export default function AdministratorSection() {
       >
         <form onSubmit={handleSubmit(onSubmit)} className="w-full">
           <div className="px-6 py-8 space-y-6">
-            <div className="overflow-hidden rounded bg-white shadow-sm">
+            <div className="overflow-hidden border border-gray-200 rounded-md bg-white shadow-sm">
               <div className="px-6 py-8">
                 <h2 className="text-lg font-medium text-gray-900">
                   Administrator Information
@@ -355,7 +355,7 @@ export default function AdministratorSection() {
                 </div>
               </div>
 
-                       <div className="flex justify-center pt-4 pb-2">
+                       <div className="flex justify-center pt-4 pb-8">
               <button
                 type="submit"
                 disabled={isSubmitting}
