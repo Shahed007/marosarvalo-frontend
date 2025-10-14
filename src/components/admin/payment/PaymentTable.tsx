@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
- 
+
 "use client";
 
 import {
@@ -258,26 +258,21 @@ export const PaymentTable = () => {
           flexWrap: "wrap",
           gap: "12px",
           marginBottom: "16px",
-          marginTop: "48px", // Space for button above
+          marginTop: "60px", // Space for button above
         }}
       >
         {/* Left: Title */}
-        <h1 className="text-[#3c4149] md:mt-10 mt-4 text-base sm:text-xl md:text-[25px] font-medium">
+        <h1 className="text-[#3c4149] md:mt-10 mt-8 text-base sm:text-xl md:text-[25px] font-medium">
           Payments History
         </h1>
 
         {/* Right Group: Search + Filter */}
         <div
-          style={{
-            display: "flex",
-
-            alignItems: "center",
-            gap: "12px",
-            flexWrap: "wrap",
-          }}
+   className="flex gap-2"
         >
           {/* Search Input */}
-          <Input
+  <div>
+            <Input
             allowClear
             placeholder="Search by name/email/ID"
             value={searchTerm}
@@ -289,6 +284,7 @@ export const PaymentTable = () => {
             addonAfter={<SearchOutlined />}
             style={{ minWidth: 200 }}
           />
+  </div>
 
           {/* Time Filter Dropdown */}
           <div>
