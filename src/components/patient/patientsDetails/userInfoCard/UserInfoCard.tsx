@@ -1,7 +1,6 @@
 import React from "react";
 import { Card, Typography, Row, Col, Space } from "antd";
 
-
 interface UserInfoProps {
   number?: string;
   email?: string;
@@ -24,14 +23,21 @@ const UserInfoCard: React.FC<UserInfoProps> = ({
   const InfoItem: React.FC<{
     label: string;
     value: React.ReactNode;
-    span?: number;
-  }> = ({ label, value, span = 6 }) => (
-    <Col span={span} className="!p-[11px]">
+  }> = ({ label, value }) => (
+    <Col
+      xs={24}  // full width on mobile
+      sm={12}  // 2 per row on small screens
+      md={8}   // 3 per row on medium screens
+      lg={6}   // 4 per row on large screens
+      className="!p-[10px]"
+    >
       <Space direction="vertical" size={4}>
-        <Typography  style={{ fontSize: "13px", fontWeight: 400 }}>
+        <Typography style={{ fontSize: "13px", fontWeight: 400, color: "#555" }}>
           {label}:
         </Typography>
-        <div style={{ minHeight: "20px" }}>{value}</div>
+        <Typography style={{ fontSize: "14px", color: "#262626", fontWeight: 600 }}>
+          {value}
+        </Typography>
       </Space>
     </Col>
   );
@@ -39,85 +45,32 @@ const UserInfoCard: React.FC<UserInfoProps> = ({
   return (
     <Card
       style={{
-        borderRadius: "8px",
+        borderRadius: 8,
         border: "1px solid #e8e8e8",
         boxShadow: "none",
+        width: "100%",
       }}
+      bodyStyle={{ padding: "25px 16px" }}
     >
       <Row gutter={[24, 20]}>
+        <InfoItem label="Number" value={number} />
+        <InfoItem label="Email" value={email} />
+        <InfoItem label="Date of Birth" value={dateOfBirth} />
         <InfoItem
-          label="Number"
-          value={
-            <Typography  style={{ fontSize: "14px", color: "#262626", fontWeight: 700 }}>
-              {number}
-            </Typography>
-          }
-        />
-
-        <InfoItem
-          label="Email"
-          value={
-            <Typography  style={{ fontSize: "14px", color: "#262626", fontWeight: 700 }}>
-              {email}
-            </Typography>
-          }
-        />
-
-        <InfoItem
-          label="Date of birth"
-          value={
-            <Typography  style={{ fontSize: "14px", color: "#262626", fontWeight: 700 }}>
-              {dateOfBirth}
-            </Typography>
-          }
-        />
-
-        <InfoItem
-          label="Contacts way"
+          label="Contacts Way"
           value={
             <Space direction="vertical" size={2}>
               {contactsWay.map((contact, index) => (
-                <Typography
-                  key={index}
-                  
-                  style={{ fontSize: "14px", color: "#262626", fontWeight: 700 }}
-                >
+                <Typography key={index} style={{ fontSize: 14, fontWeight: 600 }}>
                   {contact}
                 </Typography>
               ))}
             </Space>
           }
         />
-
-        <InfoItem
-          label="Address"
-          value={
-            <Typography  style={{ fontSize: "14px", color: "#262626", fontWeight: 700 }}>
-              {address}
-            </Typography>
-          }
-        />
-
-        <InfoItem
-          label="Gender"
-          value={
-            <Typography  style={{ fontSize: "14px", color: "#262626", fontWeight: 700 }}>
-              {gender}
-            </Typography>
-          }
-        />
-
-        <InfoItem
-          label="Last Appoint"
-          value={
-            <Typography  style={{ fontSize: "14px", color: "#262626", fontWeight: 700 }}>
-              {lastAppoint}
-            </Typography>
-          }
-        />
-
-        {/* Empty column to maintain grid alignment */}
-        <Col span={6}></Col>
+        <InfoItem label="Address" value={address} />
+        <InfoItem label="Gender" value={gender} />
+        <InfoItem label="Last Appointment" value={lastAppoint} />
       </Row>
     </Card>
   );

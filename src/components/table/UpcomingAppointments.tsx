@@ -115,6 +115,14 @@ const UpcomingAppointments: React.FC<UpcomingAppointmentsProps> = ({
         scroll={{ x: true }}
         rowKey="id"
         pagination={false}
+      style={{
+          borderRadius: "12px",
+          overflow: "hidden",
+          backgroundColor: "#F1F4F6",
+          border: "1px solid #e5e7eb",
+          fontFamily: "'Inter', sans-serif",
+          
+        }}
         components={{
           header: {
             cell: (props) => (

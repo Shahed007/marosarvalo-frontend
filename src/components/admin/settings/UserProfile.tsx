@@ -99,7 +99,7 @@ export default function UserProfile() {
 
       {/* Edit Icon Button */}
       <button
-        className="absolute top-1 right-1 text-gray-500 hover:text-gray-700 transition-colors focus:outline-none"
+        className="absolute me-3 cursor-pointer top-1 right-1 text-gray-500 hover:text-gray-700 transition-colors focus:outline-none"
         aria-label="Edit profile"
         onClick={openEditModal}
       >

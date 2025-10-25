@@ -63,44 +63,52 @@ const CancelAppointmentDrawer = ({
       width={500}
       closable={false}
       footer={
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            gap: "24px",
-            padding: "16px 24px",
-          }}
-        >
-          <Button
-            onClick={handleSubmit}
-            type="primary"
-            size="large"
-            style={{
-              minWidth: 200,
-              height: 44,
-              borderRadius: "8px",
-              fontWeight: 500,
-            }}
-            disabled={!customReason && !selectedReason}
-          >
-            Submit
-          </Button>
-          <Button
-            size="large"
-            style={{
-              minWidth: 200,
-              height: 44,
-              border: "1px solid #d1d5db",
-              borderRadius: "8px",
-              color: "#4b5563",
-              fontWeight: 500,
-            }}
-            onClick={handleCancel}
-          >
-            Not Now
-          </Button>
-        </div>
-      }
+  <div
+    style={{
+      display: "flex",
+      flexWrap: "wrap",
+      justifyContent: "center",
+      alignItems: "center",
+      gap: "16px",
+      padding: "16px 24px",
+    }}
+  >
+    <Button
+      onClick={handleSubmit}
+      type="primary"
+      size="large"
+      style={{
+        flex: "1 1 180px",
+        maxWidth: "240px",
+        height: 44,
+        borderRadius: 8,
+        fontWeight: 500,
+        width: "100%",
+      }}
+      disabled={!customReason && !selectedReason}
+    >
+      Submit
+    </Button>
+
+    <Button
+      size="large"
+      style={{
+        flex: "1 1 180px",
+        maxWidth: "240px",
+        height: 44,
+        border: "1px solid #d1d5db",
+        borderRadius: 8,
+        color: "#4b5563",
+        fontWeight: 500,
+        width: "100%",
+      }}
+      onClick={handleCancel}
+    >
+      Not Now
+    </Button>
+  </div>
+}
+
       bodyStyle={{
         padding: "24px",
         backgroundColor: "#ffffff",

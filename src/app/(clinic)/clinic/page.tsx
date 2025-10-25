@@ -70,7 +70,7 @@ const ClinicDashboard = () => {
         >
           Dashboard
         </Title>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-[37px]">
           <StatisticsCard graph={true} name="Monthly Appointment" count={15} />
           <StatisticsCard graph={true} name="Total Doctor" count={509} />
           <StatisticsCard graph={true} name="New Customer" count={1254} />

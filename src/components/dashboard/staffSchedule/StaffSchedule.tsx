@@ -29,7 +29,7 @@ const StaffSchedule: React.FC<StaffScheduleProps> = ({
       extra={
         <Link href={'/clinic/all-staff'}
           onClick={onViewAll}
-          className="!text-[#0B121B] hover:text-blue-500 text-sm me-[30px]"
+          className="!text-[#0B121B] hover:!text-[#4180AB] text-sm me-[30px]"
         >
           View all
         </Link>

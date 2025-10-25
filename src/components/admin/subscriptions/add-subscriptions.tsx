@@ -47,7 +47,7 @@ export default function SubscriptionPage() {
         <h1 className="text-3xl font-semibold mb-2">Subscription</h1>
         <p className="text-gray-600 mb-8">Subscription Management</p>
 
-        <div className="bg-white p-8">
+        <div className="bg-white">
           <div className="flex justify-center mb-8">
             <Radio.Group onChange={handlePackageChange} value={packageType}>
               <Radio value="basic">Basic</Radio>
