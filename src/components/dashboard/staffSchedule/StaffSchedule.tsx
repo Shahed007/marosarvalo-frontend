@@ -25,11 +25,11 @@ const StaffSchedule: React.FC<StaffScheduleProps> = ({
   return (
     <Card
    style={{ borderRadius: "8px", border: "1px solid #e8e8e8", boxShadow: "none" }}
-      title={<span className="text-primary font-semibold">{title}</span>}
+      title={<span className="text-[#4180AB] font-semibold ms-[28px]">{title}</span>}
       extra={
         <Link href={'/clinic/all-staff'}
           onClick={onViewAll}
-          className="!text-[#0B121B] hover:text-blue-500 text-sm"
+          className="!text-[#0B121B] hover:text-blue-500 text-sm me-[30px]"
         >
           View all
         </Link>

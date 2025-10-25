@@ -94,12 +94,12 @@ const CancellationOverview = () => {
   return (
     <div>
       {/* Page Title */}
-      <Title className="!text-[20px] sm:!text-[24px] md:!text-[28px] lg:!text-[32px] !font-[600] !text-[#0B121B]">
+      <Title className="!text-[20px] sm:!text-[20px] md:!text-[20px] lg:!text-[20px] !font-[600] !text-[#0B121B]">
         Cancellation
       </Title>
 
       {/*  Dropdowns */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 mt-8 mb-0 w-full">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 mt-[12px] mb-0 w-full">
         <div className="w-full sm:flex-1 sm:max-w-[400px] lg:max-w-[625px]">
           <Space direction="vertical">
             <Space wrap>

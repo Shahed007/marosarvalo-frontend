@@ -236,72 +236,76 @@ export default function SingleStaff() {
   };
 
   const workingHoursColumns: ColumnsType<WorkingDay> = [
-    {
-      title: "Days",
-      dataIndex: "day",
-      key: "day",
-    },
-    {
-      title: "Time",
-      dataIndex: "time",
-      key: "time",
-    },
-    {
-      title: "Working hours",
-      dataIndex: "hours",
-      key: "hours",
-    },
-    {
-      title: "Actions",
-      key: "actions",
-      render: (_, record) => (
-        <Button
-          onClick={() => handleOpenEditDrawer(record)}
-          type="text"
-          icon={<EditOutlined />}
-          size="small"
-          style={{ color: "#9ca3af" }}
-        />
-      ),
-    },
-  ];
+  {
+    title: "Days",
+    dataIndex: "day",
+    key: "day",
+    align: "start",
+  },
+  {
+    title: "Time",
+    dataIndex: "time",
+    key: "time",
+    align: "start",
+  },
+  {
+    title: "Working Hours",
+    dataIndex: "hours",
+    key: "hours",
+    align: "start",
+  },
+  {
+    title: <div className="text-center">Actions</div>,
+    key: "actions",
+    align: "center",
+    render: (_, record) => (
+      <Button
+        onClick={() => handleOpenEditDrawer(record)}
+        type="text"
+        icon={<EditOutlined />}
+        size="small"
+        style={{ color: "#9ca3af" }}
+      />
+    ),
+  },
+];
 
-  const holidaysColumns: ColumnsType<Holiday> = [
-    {
-      title: "Date",
-      dataIndex: "date",
-      key: "date",
-    },
-    {
-      title: "Day",
-      dataIndex: "day",
-      key: "day",
-    },
-    {
-      title: "Reason",
-      dataIndex: "reason",
-      key: "reason",
-    },
-    {
-      title: <div className="text-end">
-        Actions
-      </div>,
-      dataIndex: "actions",
-      key: "actions",
-      align: "end",
-      render: () => (
-        <div>
-          <Button
-            onClick={handleOpenEditHolidayDrawer}
-            type="text"
-            icon={<EditOutlined />}
-            size="small"
-            style={{ color: "#9ca3af" }}
-          />
-        </div>
-      ),
-    },
-  ];
+ const holidaysColumns: ColumnsType<Holiday> = [
+  {
+    title: "Date",
+    dataIndex: "date",
+    key: "date",
+    align: "start",
+  },
+  {
+    title: "Day",
+    dataIndex: "day",
+    key: "day",
+    align: "start",
+  },
+  {
+    title: "Reason",
+    dataIndex: "reason",
+    key: "reason",
+    align: "start",
+  },
+  {
+    title: <div className="text-center">Actions</div>,
+    dataIndex: "actions",
+    key: "actions",
+    align: "center",
+    render: () => (
+      <Button
+        onClick={handleOpenEditHolidayDrawer}
+        type="text"
+        icon={<EditOutlined />}
+        size="small"
+        style={{ color: "#9ca3af" }}
+      />
+    ),
+  },
+];
+
 
   // Prepare initial data for the edit drawer
   const getInitialEditData = (): WorkingHoursData | null => {
@@ -566,6 +570,7 @@ export default function SingleStaff() {
         </div>
 
         {activeTab === "working-hour" && (
+          <>
           <Card style={{ marginBottom: "24px" }}>
             <Table
               columns={workingHoursColumns}
@@ -589,23 +594,27 @@ export default function SingleStaff() {
               }}
             />
 
-            {/* Custom pagination */}
+          </Card>
+          
+           <div className="ps-2 pe-2">
+             {/* Custom pagination */}
             <CustomPagination
               currentPage={currentPage}
-              total={workingDays.length} // or holidays.length depending on the tab
+              total={workingDays.length} 
               pageSize={pageSize}
               onPageChange={handlePageChange}
             />
-          </Card>
+           </div>
+          </>
         )}
 
         {activeTab === "unavailability" && (
+        <>
           <Card>
             <Table
               columns={holidaysColumns}
               dataSource={holidays}
               pagination={false}
-              size="middle"
               components={{
                 header: {
                   cell: (props) => (
@@ -623,14 +632,19 @@ export default function SingleStaff() {
               }}
             />
 
-            {/* Custom pagination */}
+          
+          
+          </Card>
+           <div className="ps-2 pe-2">
+             {/* Custom pagination */}
             <CustomPagination
               currentPage={currentPage}
-              total={workingDays.length}
+              total={workingDays.length} 
               pageSize={pageSize}
               onPageChange={handlePageChange}
             />
-          </Card>
+           </div>
+        </>
         )}
       </div>
       {/* Drawer for Editing */}

@@ -6,6 +6,9 @@ const SummarySection = () => {
   return (
     <div>
       {/* Summary Cards */}
+      <Title className="!text-[20px] sm:!text-[20px] md:!text-[20px] lg:!text-[20px] !font-[600] !text-[#0B121B]">
+        Summary
+      </Title>
       <Row gutter={[16, 16]} justify="start">
         <Col xs={24} sm={12} md={8} lg={6} xl={4}>
           <Card
@@ -49,9 +52,10 @@ const SummarySection = () => {
       {/* Full Metric Export Buttons */}
       <div style={{ marginTop: "24px" }}>
         <Title
-          level={5}
+        className="!font-[600]"
           style={{
             marginBottom: "12px",
+            fontSize: "20px"
           }}
         >
           Full Metric Export

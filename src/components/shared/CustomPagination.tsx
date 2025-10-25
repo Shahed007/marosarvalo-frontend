@@ -57,7 +57,7 @@ const CustomPagination = ({
           flexShrink: 1,
         }}
       >
-        <span>Rows per page:</span>
+        <span>Showing:</span>
         <select
           value={pageSize}
           onChange={handlePageSizeChange}

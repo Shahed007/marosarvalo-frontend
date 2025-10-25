@@ -80,7 +80,7 @@ const UpcomingAppointments: React.FC<UpcomingAppointmentsProps> = ({
       title={
         <div className="flex mt-1 flex-col sm:flex-row sm:justify-between sm:items-center gap-2 sm:gap-0 w-full">
           {/* Title + icon */}
-          <div className="flex items-center gap-2 justify-center sm:justify-start text-center sm:text-left">
+          <div className="flex items-center mb-[20px] gap-[12px] justify-center sm:justify-start text-center sm:text-left">
             <Title
               level={4}
               className="!mb-0 !text-[#0B121B] !font-semibold flex items-center gap-3 text-base sm:text-lg md:text-xl"
@@ -88,7 +88,7 @@ const UpcomingAppointments: React.FC<UpcomingAppointmentsProps> = ({
               <Image
                 src={upcomingAppointIcon}
                 alt="upcoming icon"
-                className="w-5 h-5 sm:w-6 sm:h-6"
+                className="w-5 h-5 sm:w-[32px] sm:h-[32px]"
               />
               Upcoming Appointments
             </Title>

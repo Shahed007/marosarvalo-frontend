@@ -1,4 +1,4 @@
-import { Form, Input, Card, Typography, Row, Col } from "antd";
+import { Form, Input, Typography, Row, Col } from "antd";
 
 const { Title } = Typography;
 
@@ -7,7 +7,7 @@ const BasicInformation = () => {
 
   return (
     <div>
-      <Card>
+      <>
         {/* Basic Information Header */}
         <Title level={4} style={{ marginBottom: "24px" }} color="#0B121B">
           Basic Information
@@ -98,7 +98,7 @@ const BasicInformation = () => {
             </Col>
           </Row>
         </Form>
-      </Card>
+      </>
     </div>
   );
 };

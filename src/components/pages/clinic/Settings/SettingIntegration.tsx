@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Button, Input, Card, Typography, Space, message } from "antd";
+import { Button, Input, Typography, Space, message } from "antd";
 import { CopyOutlined } from "@ant-design/icons";
 
 const { Title, Text, Paragraph } = Typography;
@@ -32,11 +32,7 @@ const SettingIntegration = () => {
   return (
     <div className="max-w-2xl mx-start space-y-8  mb-8">
       {/* Generate Appointment Link/URL Section */}
-      <Card
-        style={{
-          border: 0,
-        }}
-      >
+      <>
         <Space direction="vertical" size="middle" style={{ width: "100%" }}>
           <Title level={4} style={{ margin: 0 }}>
             Generate Appointment Link\URL
@@ -90,14 +86,10 @@ const SettingIntegration = () => {
             Generate New
           </Button>
         </Space>
-      </Card>
+      </>
 
       {/* Security Notice Section */}
-      <Card
-        style={{
-          border: 0,
-        }}
-      >
+      <>
         <Space direction="vertical" size="small" style={{ width: "100%" }}>
           <Text strong style={{ fontSize: "14px" }}>
             Security Notice: Handle API Keys with Care
@@ -113,14 +105,10 @@ const SettingIntegration = () => {
             unauthorized access.
           </Paragraph>
         </Space>
-      </Card>
+      </>
 
       {/* Restful API Section */}
-      <Card
-        style={{
-          border: 0,
-        }}
-      >
+      <>
         <Space direction="vertical" size="middle" style={{ width: "100%" }}>
           <Title level={4} style={{ margin: 0 }}>
             Restful API
@@ -142,14 +130,10 @@ const SettingIntegration = () => {
             }}
           />
         </Space>
-      </Card>
+      </>
 
       {/* API Key auth Section */}
-      <Card
-        style={{
-          border: 0,
-        }}
-      >
+      <>
         <Space direction="vertical" size="middle" style={{ width: "100%" }}>
           <Title level={4} style={{ margin: 0 }}>
             API Key auth
@@ -204,7 +188,7 @@ const SettingIntegration = () => {
             Generate New
           </Button>
         </Space>
-      </Card>
+      </>
     </div>
   );
 };
