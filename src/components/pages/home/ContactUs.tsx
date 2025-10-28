@@ -39,7 +39,7 @@ const ContactUs = () => {
   ];
 
   return (
-    <div className="custom-container mt-[116px] mb-20">
+    <div className="custom-container mt-[116px] mb-20" id="contact">
       {/* Header Section */}
       <div className="text-center mb-16">
         <h2 className="text-[44px] font-bold">Contact Us</h2>

@@ -1,68 +1,67 @@
 "use client";
 
+import React from "react";
 import { Header } from "antd/es/layout/layout";
-import Title from "antd/es/typography/Title";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import React from "react";
+import Image from "next/image";
 import MobileNavbar from "./MobileNavbar";
 import { navItems } from "@/data/navbar";
-import { Button } from "antd";
-import Image from "next/image";
-import logo from "@/assets/logo.png"
-const hederStyle: React.CSSProperties = {
+import logo from "@/assets/logo.png";
+
+const headerStyle: React.CSSProperties = {
   position: "fixed",
-  zIndex: 1,
+  top: 0,
+  zIndex: 50,
   width: "100%",
-  backgroundColor: "#fff",
-  padding: "8px 0px",
   height: 70,
+  backgroundColor: "#225A7F",
 };
 
 const Navbar = () => {
   const pathName = usePathname();
 
   return (
-    <Header style={hederStyle}>
-      <div className="custom-container flex items-center justify-between">
+    <Header style={headerStyle}>
+      <div className="custom-container h-full flex items-center justify-between">
         {/* Logo */}
-        <Title level={3} className="!m-0 !text-primary">
-         <Image src={logo} width={150} height={50} alt="logo" />
-        </Title>
+        <Link href="/" className="flex items-center gap-2">
+          <Image
+            src={logo}
+            width={140}
+            height={50}
+            alt="Logo"
+            priority
+            className="object-contain invert brightness-25 "
+          />
+        </Link>
 
-        {/* Desktop Nav */}
-        <ul className="hidden md:flex items-center text-lg font-medium">
-          {navItems.map((item, index) => (
-            <li key={index} className="mx-4">
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center gap-8">
+          {navItems.map((item) => {
+            const isActive = pathName === item.href;
+            return (
               <Link
-                className={`transition-colors duration-300 ${
-                  pathName === item.href
-                    ? "!text-primary"
-                    : "hover:!text-primary !text-accent"
-                }`}
+                key={item.href}
                 href={item.href}
+                className={`transition-all duration-300 !text-white text-base font-medium hover:text-[#C3E0F7] ${
+                  isActive ? "text-[#225A7F] font-semibold" : ""
+                }`}
               >
                 {item.label}
               </Link>
-            </li>
-          ))}
-        </ul>
+            );
+          })}
 
-        {/* Desktop Login Button */}
-        <div className="hidden md:block">
-          <Link href="/login">
-            <Button
-              type="primary"
-              htmlType="button"
-              size="middle"
-              className="!bg-[#225A7F] hover:!bg-[#1B4B6A] !border-[#225A7F] hover:!border-[#1B4B6A] px-6"
-            >
+          {/* Login Button */}
+            <Link href="/login"
+               className="transition-all duration-300 !text-white text-base font-medium !bg-[#225A7F] hover:text-[#C3E0F7] "
+               >
               Login
-            </Button>
-          </Link>
-        </div>
+            </Link>
+        </nav>
 
-        {/* Mobile Nav (only visible on small screens) */}
+        {/* Mobile Navbar */}
         <div className="md:hidden">
           <MobileNavbar />
         </div>

@@ -1,46 +1,46 @@
 import { Button, Typography } from "antd";
 import Title from "antd/es/typography/Title";
 import Image from "next/image";
-import dashboardImg from "@/assets/dashboard.png";
+import banner from "../../../../public/banner.png";
 
 const Hero = () => {
   return (
-    <section className="  bg-primary min-h-[700px] flex items-center">
-      <div className="custom-container pb-16 lg:flex-row flex-col gap-20 items-center pt-[124px] flex w-full">
-        <div className="flex-1 flex flex-col lg:items-start items-center">
-          <span className="inline-flex mb-5 font-medium text-white items-center justify-center p-2 rounded-lg w-[204px] border border-accent-2">
-            Experts in health
-          </span>
+    <section className="relative flex items-center justify-center min-h-[80vh] md:min-h-[90vh] overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0">
+        <Image
+          src={banner}
+          alt="Hero background"
+          fill
+          priority
+          className="object-cover object-center brightness-[0.8]"
+        />
+        {/* Overlay for better contrast */}
+        <div className="absolute inset-0 bg-black/40" />
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10 custom-container flex flex-col items-center justify-center text-center px-4 sm:px-6 md:px-8">
+        <div className="max-w-7xl flex flex-col items-center justify-center">
+          {/* Title */}
           <Title
-            level={1}
-            className="!text-white lg:!text-start !text-center !pb-5 !text-capitalize !text-[44px] lg:!text-[66.467px] !font-semibold"
+            className="!text-white !pb-5 !capitalize !text-[28px] sm:!text-[36px] md:!text-[48px] lg:!text-[64px] !font-bold leading-tight"
           >
-            Caring about your future health <br className="lg:block hidden" />{" "}
-            today
+            Transforming your care — We&apos;re here <br className="hidden sm:block" /> when you need us
           </Title>
 
-          <div className="flex flex-col lg:items-start items-center">
-            <Typography className="!text-white lg:text-start text-center lg:!w-[60%] pb-4 !text-[18px] !font-normal !leading-7">
-              There for you when you need real help, your local practitioner.{" "}
-            </Typography>
-            <div>
-              <Button
-                size="large"
-                className="hover:!text-white hover:!border-primary hover:!bg-accent"
-              >
-                Book an Appointment
-              </Button>
-            </div>
-          </div>
-        </div>
-        <div className="flex-1 rounded-2xl bg-[#D0ECFF]">
-          <div className="border-[30px] rounded-2xl  lg:h-[520px]  w-full border-[#D0ECFF]">
-            <Image
-              className="size-full border-2 border-primary rounded-2xl"
-              src={dashboardImg}
-              alt="dashboard img"
-            />
-          </div>
+          {/* Subtitle */}
+          <Typography className="!text-white text-center !self-stretch pb-8 !text-[15px] sm:!text-[16px] md:!text-[18px] !font-normal leading-relaxed">
+            Simplify appointments, enhance patient engagement, and boost efficiency <br />
+            through a secure, integrated system.
+          </Typography>
+
+          {/* Button */}
+          <Button style={{ all: "unset" }}>
+            <span className="cursor-pointer inline-flex font-medium text-white items-center justify-center p-3 rounded-lg w-[180px] sm:w-[200px] md:w-[220px] border border-accent-2 hover:bg-accent-2/10 transition-all duration-300 hover:scale-105">
+              Buy Subscription
+            </span>
+          </Button>
         </div>
       </div>
     </section>

@@ -21,6 +21,9 @@
   background-color: !important;
   border-color: #225a7f !important;
 }
+html {
+  scroll-behavior: smooth;
+}
 
 :where(.css-dev-only-do-not-override-1jgc3a4).ant-pagination
   .ant-pagination-item-active

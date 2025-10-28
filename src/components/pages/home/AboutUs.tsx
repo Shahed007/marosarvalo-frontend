@@ -1,77 +1,132 @@
-import React from "react";
-import image1 from "@/assets/about/about-2.png";
-import image2 from "@/assets/about/about-1.png";
-import Image from "next/image";
-import Title from "antd/es/typography/Title";
-import { Card, Typography } from "antd";
-import avatarImage from "@/assets/icons/avatar-2.png";
-import avatarIcon from "@/assets/icons/glow.png";
+"use client"
 
-const AboutUs = () => {
+import { Button, Row, Col, Card } from "antd"
+import Image from "next/image"
+import img from "@/assets/about/1.png"
+export default function AboutUs() {
+  const stats = [
+    {
+      title: "15 million+",
+      subtitle: "Patients already trust and use our platform",
+      image: img,
+    },
+    {
+      title: "Improved Clinic Growth",
+      subtitle: "Patients already trust and use our platform",
+      image: img,
+    },
+    {
+      title: "Patient Rating",
+      subtitle: "Patients report being very satisfied with their experience",
+      image: img,
+    },
+    {
+      title: "100K+",
+      subtitle: "Doctors, therapists, and healthcare professionals actively using it",
+      image: img,
+    },
+  ]
+
   return (
-    <section className="mt-[100px] lg:mt-[185px]">
-      <div className="custom-container md:flex-row flex-col-reverse flex gap-10 lg:gap-20">
-        <div className="flex-1 flex flex-col gap-8">
-          <div className="h-[260px] overflow-hidden">
-            <Image
-              className=" size-full object-cover  rounded-3xl"
-              src={image1}
-              alt="Image 1"
-            />
-          </div>
-          <div className="rounded-2xl h-[260px] overflow-hidden">
-            <Image
-              className="size-full object-cover rounded-2xl"
-              src={image2}
-              alt="Image 1"
-            />
-          </div>
-        </div>
-        <div className="flex-1">
-          <span
-            style={{
-              borderRadius: "18.087px 18.087px 0 18.087px",
-            }}
-            className="bg-[#0B121B] inline-block mb-8 border-accent-2 text-white py-[10.852px] px-[22.609px]"
-          >
-            ABOUT US
-          </span>
-          <Title className="!text-primary !text-3xl sm:!text-[44px] !font-bold">
-            We Are Always Ensure Best Medical Treatment
-          </Title>
-          <Typography className="!text-[#CCC] !text-lg mt-[18px]">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam
-            hendrerit metus ex, id ullamcorper massa accumsan volutpat. Etiam
-            viverra pharetra dui, nec aliquet nisi consequat sit amet. 
-          </Typography>
-          <Card
-            style={{
-              marginTop: 50,
-              position: "relative",
-              borderRadius: "0 18.087px 18.087px 18.087px",
-            }}
-          >
-            <Image
-              className="absolute -top-7 -left-1"
-              src={avatarImage}
-              alt="avatar image"
-            />
-            <Typography className="!text-[#CCC] !text-base mt-[18px] !pt-3">
-              “Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam
-              hendrerit metus ex, id ullamcorper massa accumsan volutpat. Etiam
-              viverra pharetra dui, nec aliquet nisi consequat sit amet.”
-            </Typography>
-            <div className="flex items-center gap-4">
-              <Image src={avatarIcon} alt="Avatar icon" />
-              <Typography className="!text-primary !text-base !mt-7">
-                Vice Director of Wellness <br /> Hospital
-              </Typography>
+    <div className="custom-container" id="about">
+      {/* Hero Section */}
+      <div style={{ padding: "100px 40px", backgroundColor: "#fff" }}>
+        <Row gutter={[64, 64]} align="middle">
+          {/* Left Content */}
+          <Col xs={24} md={12}>
+            <div>
+              <h1
+                style={{
+                  fontSize: "48px",
+                  fontWeight: "800",
+                  lineHeight: "1.2",
+                  marginBottom: "24px",
+                  color: "#000",
+                  letterSpacing: "-0.5px",
+                }}
+              >
+                The Leading Platform for Patient Management
+              </h1>
+              <Button
+                type="primary"
+                size="large"
+                style={{
+                  fontFamily: "urbanist",
+                  backgroundColor: "#1e5a8e",
+                  borderColor: "#1e5a8e",
+                  fontSize: "16px",
+                  height: "40px",
+                  paddingLeft: "32px",
+                  paddingRight: "32px",
+                  fontWeight: "600",
+                }}
+              >
+                Learn more
+              </Button>
             </div>
-          </Card>
-        </div>
-      </div>
-    </section>
-  );
-};
+          </Col>
 
-export default AboutUs;
+          {/* Right Stats Grid */}
+          <Col xs={24} md={12}>
+            <Row gutter={[24, 24]}>
+              {stats.map((stat, index) => (
+                <Col xs={24} sm={12} key={index}>
+                  <Card
+                    style={{
+                      borderRadius: "12px",
+                      boxShadow: "0 2px 12px rgba(0, 0, 0, 0.06)",
+                      border: "1px solid #f0f0f0",
+                      textAlign: "center",
+                      padding: "32px 24px",
+                      transition: "all 0.3s ease",
+                      cursor: "pointer",
+                    }}
+                    bodyStyle={{ padding: "0" }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.boxShadow = "0 8px 24px rgba(0, 0, 0, 0.12)"
+                      e.currentTarget.style.transform = "translateY(-4px)"
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.boxShadow = "0 2px 12px rgba(0, 0, 0, 0.06)"
+                      e.currentTarget.style.transform = "translateY(0)"
+                    }}
+                  >
+                    <div style={{ marginBottom: "16px", display: "flex", justifyContent: "center" }}>
+                      <Image
+                        src={stat.image || "/placeholder.svg"}
+                        alt={stat.title}
+                        width={64}
+                        height={64}
+                        style={{ borderRadius: "8px" }}
+                      />
+                    </div>
+                    <h3
+                      style={{
+                        fontSize: "18px",
+                        fontWeight: "700",
+                        marginBottom: "8px",
+                        color: "#1e5a8e",
+                      }}
+                    >
+                      {stat.title}
+                    </h3>
+                    <p
+                      style={{
+                        fontSize: "14px",
+                        color: "#666",
+                        lineHeight: "1.6",
+                        margin: "0",
+                      }}
+                    >
+                      {stat.subtitle}
+                    </p>
+                  </Card>
+                </Col>
+              ))}
+            </Row>
+          </Col>
+        </Row>
+      </div>
+    </div>
+  )
+}

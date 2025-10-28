@@ -9,20 +9,20 @@ export const navItems: NavItemTypes[] = [
     href: "/",
   },
   {
-    label: "Plan",
-    href: "/plan",
+    label: "Subscription",
+    href: "#subscription",
   },
 
   {
-    label: "Abut Us",
-    href: "/about-us",
+    label: "About Us",
+    href: "#about",
   },
   {
     label: "Contact Us",
-    href: "/contact-us",
+    href: "#contact",
   },
   {
     label: "FAQ",
-    href: "/faq",
+    href: "#faq",
   },
 ];
